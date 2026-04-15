@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Joa Industries | Facundo Córdoba</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --gold: #c5a059;
+      --dark: #0a0a0a;
+      --dark-soft: #141414;
+      --white: #ffffff;
+      --gray: #a0a0a0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+      z-index: -1;
+    }
+
+    .gold { color: var(--gold); }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      margin-bottom: 2rem;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      line-height: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    .welcome-text {
+      max-width: 600px;
+      font-weight: 300;
+      color: #ccc;
+      margin-bottom: 3rem;
+    }
+
+    .scroll-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 1rem 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+    }
+
+    .scroll-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .hero-signature {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    #mas-info {
+      display: none;
+      padding: 4rem 10%;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 4rem 0;
+      color: var(--gold);
+    }
+
+    .section { margin-bottom: 8rem; }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .about-card {
+      background: var(--dark-soft);
+      padding: 3rem;
+      border-left: 3px solid var(--gold);
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2rem;
+    }
+
+    .skill-tag {
+      background: #1f1f1f;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      border: 1px solid #333;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .srv {
+      background: var(--dark-soft);
+      padding: 2.5rem;
+      border: 1px solid #222;
+      transition: 0.3s;
+    }
+
+    .srv:hover { transform: translateY(-10px); border-color: var(--gold); }
+
+    .contact-box {
+      text-align: center;
+      background: linear-gradient(145deg, #141414, #0a0a0a);
+      padding: 4rem 2rem;
+      border: 1px solid #222;
+    }
+
+    .contact-items {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem 0;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .ci-icon { font-size: 2rem; color: var(--gold); }
+
+    footer {
+      padding: 4rem;
+      text-align: center;
+      border-top: 1px solid #222;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles"></div>
+
+<section class="hero">
+  <div class="hero-line"></div>
+  <p class="hero-eyebrow">Bienvenido a</p>
+  <h1>Joa<br><span class="gold">Industries</span></h1>
+  <p class="hero-tagline">Experiencias digitales · Innovación · Desarrollo</p>
+  <p class="welcome-text">
+    Creo soluciones digitales que combinan diseño, tecnología y funcionalidad para llevar cada proyecto al siguiente nivel.
+  </p>
+  <button class="scroll-btn" onclick="toggleInfo()">
+    Más información <span class="arrow">↓</span>
+  </button>
+  <p class="hero-signature">Echo con amor por Cordoba Facundo de Argentina</p>
+</section>
+
+<div id="mas-info">
+  <div class="divider"><span>✦</span></div>
+
+  <section class="section">
+    <p class="section-label">01 — Presentación</p>
+    <h2>Me <span class="gold">presento</span></h2>
+    <div class="about-card">
+      <span style="font-size: 1.5rem; display: block; margin-bottom: 1rem;">🇦🇷</span>
+      <p><strong>Hola, soy Facundo Córdoba.</strong></p>
+      <p style="margin-top: 1rem;">Soy de Argentina y me apasiona el mundo de la tecnología. A través de Joa Industries, desarrollo productos digitales donde pongo todo mi enfoque en la calidad, el detalle y el rendimiento.</p>
+      <p style="margin-top: 1rem;">Mi objetivo es transformar ideas en soluciones sólidas, combinando mi creatividad con herramientas tecnológicas para lograr resultados únicos que marquen la diferencia en cada proyecto que emprendo.</p>
+      
+      <div class="skills-row">
+        <span class="skill-tag">☕ Java</span>
+        <span class="skill-tag">🐍 Python</span>
+        <span class="skill-tag">🌐 JavaScript</span>
+        <span class="skill-tag">🎨 HTML & CSS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">02 — Servicios</p>
+    <h2>Lo que <span class="gold">hago</span></h2>
+    <div class="services-grid">
+      <div class="srv">
+        <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🌐</span>
+        <h3>Desarrollo Web</h3>
+        <p>Un sitio moderno, rápido y adaptado. Diseñado para representar tu marca con profesionalismo.</p>
+      </div>
+      <div class="srv">
+        <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🎮</span>
+        <h3>Desarrollo de Juegos</h3>
+        <p>Creo experiencias únicas; hago el diseño 3D, 2D e intento que todo sea único.</p>
+      </div>
+      <div class="srv">
+        <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">📱</span>
+        <h3>Apps a Medida</h3>
+        <p>Una herramienta funcional personalizada que optimiza tus procesos cotidianos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">03 — Contacto</p>
+    <div class="contact-box">
+      <h2>Trabajemos <span class="gold">juntos</span></h2>
+      <p>¿Tenés un proyecto en mente? Estoy listo para llevarlo al siguiente nivel.</p>
+      <div class="contact-items">
+        <a href="mailto:solojoaa@gmail.com" class="contact-item">
+          <span class="ci-icon">✉️</span>
+          <div style="text-align: left;">
+            <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--gray);">Email</div>
+            <div class="ci-value">solojoaa@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://wa.me/541135658355" target="_blank" class="contact-item">
+          <span class="ci-icon">💬</span>
+          <div style="text-align: left;">
+            <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--gray);">WhatsApp</div>
+            <div class="ci-value">+54 11 3565-8355</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <strong>Joa Industries</strong><br>
+  <span>© 2026 · Argentina</span>
+</footer>
+
+<script>
+  function toggleInfo() {
+    const info = document.getElementById('mas-info');
+    info.style.display = 'block';
+    setTimeout(() => {
+      info.style.opacity = '1';
+      window.scrollTo({ top: info.offsetTop, behavior: 'smooth' });
+    }, 10);
+  }
+</script>
+
+</body>
+</html>
